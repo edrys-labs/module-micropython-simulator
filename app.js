@@ -49,11 +49,11 @@ let simulatorReady = false
 let program = null
 let running = false
 
-// kind is the badge colour: on, off or wait
+// kind is the pill colour: ok, error or "" (neutral)
 function setStatus(name, kind) {
     const badge = document.getElementById("status")
     badge.textContent = name
-    badge.className = "badge " + kind
+    badge.className = ("edrys-pill " + kind).trim()
 }
 
 function disabled(bool) {
@@ -101,7 +101,7 @@ function run(body) {
     const { files, error } = parseUpload(body)
     if (error) {
         notice(`\n${error}`, true)
-        setStatus("error", "off")
+        setStatus("error", "error")
         return
     }
 
@@ -123,7 +123,7 @@ function flash() {
     post({ kind: "flash", filesystem })
     running = true
     disabled(false)
-    setStatus("running", "on")
+    setStatus("running", "ok")
 }
 
 function stop() {
@@ -132,7 +132,7 @@ function stop() {
         running = false
         disabled(true)
         notice("\nexecution stopped")
-        setStatus("stopped", "wait")
+        setStatus("stopped", "")
     } else if (!simulatorReady) {
         // a stop while the board loads drops the program waiting for it
         program = null
@@ -175,7 +175,7 @@ function onSimulator(event) {
             if (program) {
                 flash()
             } else {
-                setStatus("idle", "wait")
+                setStatus("idle", "")
             }
             break
         case "request_flash":
@@ -190,7 +190,7 @@ function onSimulator(event) {
             break
         case "internal_error":
             notice(`\nsimulator error: ${data.error?.message || data.error}`, true)
-            setStatus("error", "off")
+            setStatus("error", "error")
             break
     }
 }

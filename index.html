@@ -38,33 +38,31 @@
     <script src="https://edrys-labs.github.io/module/edrys.js"></script>
     <link rel="stylesheet" href="https://edrys-labs.github.io/module/vendor/water.min.css" />
     <link rel="stylesheet" href="https://edrys-labs.github.io/module/vendor/open-iconic/css/open-iconic.min.css" />
+    <link rel="stylesheet" href="https://edrys-labs.github.io/module/edrys-module.css" />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="app.js"></script>
 </head>
 
 <body>
-    <div id="header">
-        <span class="title">MicroPython</span>
-        <span class="status">
-            <span class="label">status:</span>
-            <span id="status" class="badge wait">loading</span>
-        </span>
-        <span class="controls">
-            <button id="stop" disabled>
-                <span class="oi" data-glyph="media-stop" aria-hidden="true"></span> Stop
-            </button>
-        </span>
+    <div class="edrys-toolbar" role="toolbar" aria-label="Simulator">
+        <span id="status" class="edrys-pill" role="status">loading</span>
+        <span class="edrys-spacer"></span>
+        <button id="stop" disabled>
+            <span class="oi" data-glyph="media-stop" aria-hidden="true"></span> Stop
+        </button>
     </div>
 
-    <div id="board"></div>
-    <div id="sensors"></div>
+    <main>
+        <div id="board"></div>
+        <div id="sensors"></div>
 
-    <div id="stdout"><span class="hint">Loading…</span><span id="line"></span></div>
+        <div id="stdout" class="edrys-terminal"><span class="hint">Loading…</span><span id="line"></span></div>
+    </main>
 
-    <div id="input">
+    <div id="input" class="edrys-footer">
         <label class="visually-hidden" for="stdin">Serial input</label>
         <input id="stdin" type="text" placeholder="Serial input" disabled>
-        <button id="send" disabled>
+        <button id="send" class="primary" disabled>
             <span class="oi" data-glyph="chevron-right" aria-hidden="true"></span> Send
         </button>
     </div>

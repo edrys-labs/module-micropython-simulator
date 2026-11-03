@@ -12,6 +12,9 @@ Import the module via:
 https://edrys-labs.github.io/module-micropython-simulator/index.html
 ```
 
+The module follows the classroom's light or dark theme (the operating system's when opened on its own). The
+serial output stays dark in both.
+
 It needs an editor module that sends Python code, such as
 [module-monaco-editor](https://github.com/edrys-labs/module-monaco-editor) (with `runCommand: execute`).
 
