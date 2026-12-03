@@ -49,10 +49,14 @@ let simulatorReady = false
 let program = null
 let running = false
 
-// kind is the pill colour: ok, error or "" (neutral)
-function setStatus(name, kind) {
+// the status on the pill, drawn again when the language changes
+let status = ["loading", ""]
+
+// key is a TEXTS key; kind is the pill colour: ok, error or "" (neutral)
+function setStatus(key, kind) {
+    status = [key, kind]
     const badge = document.getElementById("status")
-    badge.textContent = name
+    badge.textContent = t(key)
     badge.className = ("edrys-pill " + kind).trim()
 }
 
@@ -87,7 +91,7 @@ function parseUpload(body) {
     const names = Object.keys(project.file)
     const main = names.includes("main.py") ? "main.py" : names.find((name) => name.endsWith(".py"))
     if (!main) {
-        return { error: `the project has no .py file (files: ${names.join(", ") || "none"})` }
+        return { error: t("noPyFile", { files: names.join(", ") || t("none") }) }
     }
 
     const files = { "main.py": String(project.file[main]) }
@@ -131,7 +135,7 @@ function stop() {
         post({ kind: "stop" })
         running = false
         disabled(true)
-        notice("\nexecution stopped")
+        notice("\n" + t("executionStopped"))
         setStatus("stopped", "")
     } else if (!simulatorReady) {
         // a stop while the board loads drops the program waiting for it
@@ -189,7 +193,7 @@ function onSimulator(event) {
             serial(String(data.data))
             break
         case "internal_error":
-            notice(`\nsimulator error: ${data.error?.message || data.error}`, true)
+            notice("\n" + t("simulatorError", { error: data.error?.message || data.error }), true)
             setStatus("error", "error")
             break
     }
@@ -205,24 +209,11 @@ function onSimulator(event) {
 // built from that and set values with set_value. The board keeps the values when a
 // new program starts. They are local: each peer sets its own, like pressing a button.
 
-const SENSOR_LABELS = {
-    temperature: "Temperature",
-    lightLevel: "Light level",
-    soundLevel: "Sound level",
-    accelerometerX: "Acceleration X",
-    accelerometerY: "Acceleration Y",
-    accelerometerZ: "Acceleration Z",
-    gesture: "Gesture",
-    compassHeading: "Compass heading",
-    compassX: "Magnetic field X",
-    compassY: "Magnetic field Y",
-    compassZ: "Magnetic field Z",
-}
 const SENSOR_UNITS = { deg: "°" }
 // buttons and pins are clicked on the board itself
 const ON_BOARD = /^(button[AB]|pin\w+)$/
 
-// id -> { sensor, range, input, output }; range is the one from the config, or null
+// id -> { sensor, range, label, input, output }; range is the one from the config, or null
 let controls = {}
 
 const isSensor = (sensor) => sensor?.type === "range" || sensor?.type === "enum"
@@ -287,7 +278,8 @@ function createSensors(state) {
         container.className = "slider"
         container.dataset.sensor = id
         const label = document.createElement("span")
-        label.textContent = SENSOR_LABELS[id] || id
+        label.textContent = t(id)
+        control.label = label
 
         if (control.sensor.type === "enum") {
             control.input = document.createElement("select")
@@ -499,16 +491,38 @@ function trimTerminal(terminal) {
 
 // ---- Edrys -----------------------------------------------------------------
 
+// The hint in the empty terminal, until the first output removes it
+function showHint() {
+    const hint = document.getElementById("stdout").querySelector(".hint")
+    if (!hint) {
+        return
+    }
+    if (!Edrys.ready) {
+        hint.textContent = t("loadingHint")
+        return
+    }
+    const code = (text) => Object.assign(document.createElement("code"), { textContent: text })
+    const parts = { subject: code(executeSubject()), board: board().name, import: code(board().import) }
+    // odd entries of the split are placeholder names
+    hint.replaceChildren(...t("waiting").split(/\{(\w+)\}/).map((part, i) => i % 2 ? parts[part] : part))
+}
+
+Edrys.onLanguage?.(() => {
+    translatePage()
+    setStatus(...status)
+    showHint()
+    for (const [id, control] of Object.entries(controls)) {
+        control.label.textContent = t(id)
+    }
+    if (frame) {
+        frame.title = t("frameTitle", { board: board().name })
+    }
+})
+
 Edrys.onReady(() => {
     console.log("MicroPython simulator loaded ...")
 
-    document.getElementById("stdout").querySelector(".hint")?.replaceChildren(
-        "Waiting for code from an editor module (subject ",
-        Object.assign(document.createElement("code"), { textContent: executeSubject() }),
-        "). Programs for the " + board().name + " start with ",
-        Object.assign(document.createElement("code"), { textContent: board().import }),
-        "."
-    )
+    showHint()
 
     document.getElementById("stdin").addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
@@ -522,7 +536,7 @@ Edrys.onReady(() => {
     // created only now: edrys.js trusts the origin of the first message it receives,
     // which has to be edrys-Lite's, not the simulator's
     frame = document.createElement("iframe")
-    frame.title = board().name + " simulator"
+    frame.title = t("frameTitle", { board: board().name })
     frame.sandbox = "allow-scripts allow-same-origin"
     frame.src = board().path
     document.getElementById("board").style.setProperty("--ratio", board().ratio)

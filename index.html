@@ -9,6 +9,10 @@
 
     <meta name="description"
         content="A MicroPython simulator module for Edrys: runs Python programs on a simulated Calliope mini 3 or BBC micro:bit v2 and shows the serial output. It must be connected with an additional editor module, such as <a href='https://github.com/edrys-labs/module-monaco-editor' target='_blank'>module-monaco-editor</a>. Code must be sent with the subject `execute`. For more information and configuration options, see <br><br><a href='https://github.com/edrys-labs/module-micropython-simulator' target='_blank'>edrys-labs/module-micropython-simulator</a>" />
+    <meta name="description" lang="de" content="Ein MicroPython-Simulator-Modul für Edrys: führt Python-Programme auf einem simulierten Calliope mini 3 oder BBC micro:bit v2 aus und zeigt die serielle Ausgabe. Es muss mit einem zusätzlichen Editor-Modul verbunden werden, etwa <a href='https://github.com/edrys-labs/module-monaco-editor' target='_blank'>module-monaco-editor</a>. Code muss mit dem Betreff `execute` gesendet werden. Mehr Informationen und Einstellungen: <br><br><a href='https://github.com/edrys-labs/module-micropython-simulator' target='_blank'>edrys-labs/module-micropython-simulator</a>" />
+    <meta name="description" lang="uk" content="Модуль-симулятор MicroPython для Edrys: виконує програми Python на симульованому Calliope mini 3 або BBC micro:bit v2 і показує послідовний вивід. Його треба поєднати з додатковим модулем редактора, наприклад <a href='https://github.com/edrys-labs/module-monaco-editor' target='_blank'>module-monaco-editor</a>. Код надсилається з темою `execute`. Докладніше та параметри налаштування: <br><br><a href='https://github.com/edrys-labs/module-micropython-simulator' target='_blank'>edrys-labs/module-micropython-simulator</a>" />
+    <meta name="description" lang="ar" content="وحدة محاكي MicroPython لـ Edrys: تشغّل برامج Python على Calliope mini 3 أو BBC micro:bit v2 محاكى وتعرض المخرجات التسلسلية. يجب ربطها بوحدة محرر إضافية، مثل <a href='https://github.com/edrys-labs/module-monaco-editor' target='_blank'>module-monaco-editor</a>. يجب إرسال الكود بالموضوع `execute`. لمزيد من المعلومات وخيارات الإعداد: <br><br><a href='https://github.com/edrys-labs/module-micropython-simulator' target='_blank'>edrys-labs/module-micropython-simulator</a>" />
+    <meta name="description" lang="es" content="Un módulo simulador de MicroPython para Edrys: ejecuta programas de Python en un Calliope mini 3 o BBC micro:bit v2 simulado y muestra la salida serie. Debe conectarse con un módulo editor adicional, como <a href='https://github.com/edrys-labs/module-monaco-editor' target='_blank'>module-monaco-editor</a>. El código debe enviarse con el asunto `execute`. Más información y opciones de configuración: <br><br><a href='https://github.com/edrys-labs/module-micropython-simulator' target='_blank'>edrys-labs/module-micropython-simulator</a>" />
     <meta name="show-in" content="*" />
     <meta
       name="module-config"
@@ -17,19 +21,47 @@
           'board': {
             'type': 'select',
             'options': ['calliope-mini-3', 'microbit-v2'],
-            'hint': 'Simulated board (default: calliope-mini-3); programs import calliopemini or microbit',
+            'label': { 'en': 'Board', 'de': 'Board', 'uk': 'Плата', 'ar': 'اللوحة', 'es': 'Placa' },
+            'hint': {
+              'en': 'Simulated board (default: calliope-mini-3); programs import calliopemini or microbit',
+              'de': 'Simuliertes Board (Standard: calliope-mini-3); Programme importieren calliopemini oder microbit',
+              'uk': 'Симульована плата (типово: calliope-mini-3); програми імпортують calliopemini або microbit',
+              'ar': 'اللوحة المحاكاة (الافتراضي: calliope-mini-3)؛ تستورد البرامج calliopemini أو microbit',
+              'es': 'Placa simulada (por defecto: calliope-mini-3); los programas importan calliopemini o microbit'
+            },
           },
           'execute': {
             'type': 'text',
-            'hint': 'Message subject the simulator runs code from (default: execute)',
+            'label': { 'en': 'Execute subject', 'de': 'Betreff zum Ausführen', 'uk': 'Тема для виконання', 'ar': 'موضوع التنفيذ', 'es': 'Asunto de ejecución' },
+            'hint': {
+              'en': 'Message subject the simulator runs code from (default: execute)',
+              'de': 'Nachrichtenbetreff, dessen Code der Simulator ausführt (Standard: execute)',
+              'uk': 'Тема повідомлення, з якого симулятор виконує код (типово: execute)',
+              'ar': 'موضوع الرسالة الذي يشغّل المحاكي الكود منه (الافتراضي: execute)',
+              'es': 'Asunto del mensaje cuyo código ejecuta el simulador (por defecto: execute)'
+            },
           },
           'sensors': {
             'type': 'text',
-            'hint': 'Sensor controls below the board, e.g. temperature:0:40, lightLevel, gesture, or all (default: none)',
+            'label': { 'en': 'Sensors', 'de': 'Sensoren', 'uk': 'Датчики', 'ar': 'المستشعرات', 'es': 'Sensores' },
+            'hint': {
+              'en': 'Sensor controls below the board, e.g. temperature:0:40, lightLevel, gesture, or all (default: none)',
+              'de': 'Sensorregler unter dem Board, z. B. temperature:0:40, lightLevel, gesture oder all (Standard: none)',
+              'uk': 'Керування датчиками під платою, напр. temperature:0:40, lightLevel, gesture або all (типово: none)',
+              'ar': 'عناصر تحكم المستشعرات أسفل اللوحة، مثل temperature:0:40 أو lightLevel أو gesture أو all (الافتراضي: none)',
+              'es': 'Controles de sensores bajo la placa, p. ej. temperature:0:40, lightLevel, gesture o all (por defecto: none)'
+            },
           },
           'synchronize': {
             'type': 'boolean',
-            'hint': 'Run code sent by any peer in the room on every peer (default: false, each peer runs only its own code)',
+            'label': { 'en': 'Synchronize', 'de': 'Synchronisieren', 'uk': 'Синхронізувати', 'ar': 'المزامنة', 'es': 'Sincronizar' },
+            'hint': {
+              'en': 'Run code sent by any peer in the room on every peer (default: false, each peer runs only its own code)',
+              'de': 'Code, den jemand im Raum sendet, bei allen ausführen (Standard: false, alle führen nur ihren eigenen Code aus)',
+              'uk': 'Виконувати код, надісланий будь-ким у кімнаті, в усіх (типово: false, кожен виконує лише власний код)',
+              'ar': 'تشغيل الكود الذي يرسله أي مشارك في الغرفة لدى الجميع (الافتراضي: false، كل مشارك يشغّل كوده فقط)',
+              'es': 'Ejecutar en todos el código que envía cualquiera de la sala (por defecto: false, cada uno ejecuta solo su propio código)'
+            },
           },
         },
       }"
@@ -40,15 +72,17 @@
     <link rel="stylesheet" href="https://edrys-labs.github.io/module/vendor/open-iconic/css/open-iconic.min.css" />
     <link rel="stylesheet" href="https://edrys-labs.github.io/module/edrys-module.css" />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="i18n.js"></script>
     <script defer src="app.js"></script>
 </head>
 
 <body>
-    <div class="edrys-toolbar" role="toolbar" aria-label="Simulator">
+    <!-- data-i18n / data-i18n-label / data-i18n-placeholder: replaced in the user's language -->
+    <div class="edrys-toolbar" role="toolbar" aria-label="Simulator" data-i18n-label="toolbar">
         <span id="status" class="edrys-pill" role="status">loading</span>
         <span class="edrys-spacer"></span>
         <button id="stop" disabled>
-            <span class="oi" data-glyph="media-stop" aria-hidden="true"></span> Stop
+            <span class="oi" data-glyph="media-stop" aria-hidden="true"></span> <span data-i18n="stop">Stop</span>
         </button>
     </div>
 
@@ -60,10 +94,10 @@
     </main>
 
     <div id="input" class="edrys-footer">
-        <label class="visually-hidden" for="stdin">Serial input</label>
-        <input id="stdin" type="text" placeholder="Serial input" disabled>
+        <label class="visually-hidden" for="stdin" data-i18n="serialInput">Serial input</label>
+        <input id="stdin" type="text" placeholder="Serial input" data-i18n-placeholder="serialInput" disabled>
         <button id="send" class="primary" disabled>
-            <span class="oi" data-glyph="chevron-right" aria-hidden="true"></span> Send
+            <span class="oi" data-glyph="chevron-right" aria-hidden="true"></span> <span data-i18n="send">Send</span>
         </button>
     </div>
 </body>
